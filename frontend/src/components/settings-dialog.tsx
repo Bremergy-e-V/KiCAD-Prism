@@ -6,7 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
-import { GitBranch, Copy, Shield, Plus, Trash2, KeyRound, Cpu, Link2, MoreHorizontal, Server, Webhook, Library, type LucideIcon } from "lucide-react";
+import { GitBranch, Copy, Shield, Plus, Trash2, KeyRound, Cpu, Link2, MoreHorizontal, Server, Webhook, Library, FolderSync, type LucideIcon } from "lucide-react";
 import {
     DropdownMenu,
     DropdownMenuContent,
@@ -18,6 +18,7 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { CodeHostsSettings } from "@/features/code-hosts/code-hosts-settings";
 import { ConnectedAccounts } from "@/features/code-hosts/connected-accounts";
 import { KicadLibrariesSettings } from "@/features/kicad-libraries/kicad-libraries-settings";
+import { ConfigSyncSettings } from "@/features/config-sync/config-sync-settings";
 import { User, UserRole } from "@/types/auth";
 import { fetchApi, readApiError } from "@/lib/api";
 import { changeOwnPassword, fetchAuthConfig } from "@/lib/auth";
@@ -69,6 +70,7 @@ const NAV_GROUPS: { title: string; items: NavItem[] }[] = [
             { tab: "code-hosts", label: "Code hosts", icon: Server, adminOnly: true },
             { tab: "git", label: "Git & SSH", icon: GitBranch, adminOnly: true },
             { tab: "kicad-libraries", label: "KiCad libraries", icon: Library, adminOnly: true },
+            { tab: "config-sync", label: "Project config", icon: FolderSync, adminOnly: true },
             { tab: "access", label: "Access control", icon: Shield, adminOnly: true },
         ],
     },
@@ -95,7 +97,7 @@ export function SettingsDialog({ open, onOpenChange, user, initialTab }: Setting
             <DialogContent className="max-w-5xl w-[90vw] p-0 overflow-hidden flex h-[85vh] max-h-[720px]">
                 <DialogTitle className="sr-only">Settings</DialogTitle>
                 <DialogDescription className="sr-only">
-                    Manage your connected accounts and password, and the workspace's code hosts, Git access and roles.
+                    Manage your connected accounts and password, and the workspace's code hosts, Git access, project config and roles.
                 </DialogDescription>
                 <nav className="w-60 shrink-0 bg-muted/30 border-r p-4 flex flex-col gap-4" aria-label="Settings sections">
                     <h2 className="px-2 text-lg font-semibold tracking-tight">Settings</h2>
@@ -142,6 +144,7 @@ export function SettingsDialog({ open, onOpenChange, user, initialTab }: Setting
                     )}
                     {activeTab === "kicad-libraries" && isAdmin && <KicadLibrariesSettings />}
                     {activeTab === "git" && isAdmin && <GitSettings user={user} />}
+                    {activeTab === "config-sync" && isAdmin && <ConfigSyncSettings />}
                     {activeTab === "access" && isAdmin && <AccessControlSettings isAdmin={isAdmin} currentUser={user} />}
                 </div>
             </DialogContent>
